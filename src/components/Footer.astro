@@ -1,0 +1,28 @@
+---
+// TODO: replace placeholders with the studio's real contact details
+const contact = {
+  email: '[EMAIL]',
+  whatsapp: '[NÚMERO]',
+  instagram: 'boldarchitects.ec',
+};
+---
+<footer id="contacto" class="footer">
+  <div class="wrap inner">
+    <a href={`mailto:${contact.email}`} class="display big">Hablemos de tu espacio →</a>
+    <ul>
+      <li>{contact.email}</li>
+      <li>WhatsApp {contact.whatsapp}</li>
+      <li><a href={`https://www.instagram.com/${contact.instagram}/`}>@{contact.instagram}</a></li>
+      <li>Quito — Ecuador</li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .footer { background: var(--accent); color: var(--cream); border-radius: 40px 40px 0 0; }
+  .inner { padding-block: 64px 40px; display: flex; flex-direction: column; gap: 32px; }
+  .big { font-size: clamp(48px, 9vw, 140px); text-decoration: none; }
+  .big:hover { color: var(--cream); opacity: 0.9; }
+  ul { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; list-style: none; margin: 0; padding: 0; }
+  a:hover { color: var(--cream); }
+</style>

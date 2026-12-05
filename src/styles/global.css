@@ -1,0 +1,33 @@
+@import '@fontsource/bagel-fat-one';
+@import '@fontsource-variable/dm-sans';
+@import '@fontsource-variable/unbounded';
+@import './tokens.css';
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.5;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+a:hover { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.wrap { max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
+.display { font-family: var(--font-display); font-weight: 400; line-height: 0.95; margin: 0; }
+.pill {
+  display: inline-block; border: 1.5px solid currentColor; border-radius: var(--radius-pill);
+  padding: 10px 18px; text-decoration: none; font-weight: 500;
+}
+.pill--solid { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+.pill--solid:hover { color: var(--cream); opacity: 0.85; }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

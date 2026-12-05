@@ -1,0 +1,101 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import RibbonHero from '../components/RibbonHero.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const [first, second, ...rest] = projects;
+
+const services = [
+  { title: 'Remodelaciones integrales', text: 'Del concepto a la obra terminada: redistribución, instalaciones eléctricas y sanitarias, acabados.' },
+  { title: 'Mobiliario a medida', text: 'Cocinas, baños, camas y piezas plegables que hacen rendir cada metro.' },
+  { title: 'Retail y bares', text: 'Espacios comerciales que nacen del manual de marca.' },
+  { title: 'Asesorías', text: 'Online o presenciales, para decidir color, forma y material antes de gastar.' },
+];
+const palette = ['--sage', '--oxblood', '--wood', '--blush', '--mist', '--ink'];
+---
+<Base>
+  <section class="hero">
+    <RibbonHero />
+    <div class="wrap hero-copy">
+      <div>
+        <h1 class="display title">be bold.</h1>
+        <p class="lede">
+          Arquitectura, interiorismo y muebles a medida en Quito. Diseño sin pretensiones para espacios que se
+          sienten tuyos, aunque midan 30&nbsp;m².
+        </p>
+        <div class="palette" role="img" aria-label="Paleta de materiales del estudio">
+          {palette.map((c) => <span style={`background:var(${c})`}></span>)}
+        </div>
+      </div>
+      <div class="portrait" id="sobre-mi">
+        <!-- TODO: add portrait to src/assets/ and swap this placeholder for <Image> -->
+        <div class="portrait-ph" role="img" aria-label="Retrato de María Elisa Robles (pendiente)"></div>
+        <span class="hello">Hola, soy Elisa ✦</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="proyectos" class="wrap block">
+    <h2 class="display h2">Proyectos</h2>
+    <div class="grid">
+      {first && <div class="span-4"><ProjectCard project={first} size="large" /></div>}
+      {second && <div class="span-2"><ProjectCard project={second} size="large" /></div>}
+      {rest.map((p) => <div class="span-2"><ProjectCard project={p} /></div>)}
+    </div>
+  </section>
+
+  <section id="servicios" class="services">
+    <div class="wrap services-inner">
+      <h2 class="display h2">¿Qué hacemos?</h2>
+      <div class="services-grid">
+        {services.map((s) => (
+          <div>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="objetos" class="wrap block objects">
+    <div>
+      <h2 class="display h2 accent">Bold objects</h2>
+      <p>Velas, lámparas y piezas que salen del taller. Una tienda pequeña dentro del estudio.</p>
+    </div>
+    <!-- TODO: product photos -->
+  </section>
+</Base>
+
+<style>
+  .hero-copy { display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-end; padding-block: 24px 56px; }
+  .hero-copy > div:first-child { flex: 999 1 520px; display: flex; flex-direction: column; gap: 28px; min-width: 0; }
+  .title { font-size: clamp(72px, 12vw, 200px); color: var(--accent); line-height: 0.86; }
+  .lede { margin: 0; max-width: 620px; font-size: clamp(20px, 2vw, 26px); line-height: 1.35; font-weight: 500; }
+  .palette { display: flex; height: 44px; max-width: 520px; border-radius: var(--radius-pill); overflow: hidden; }
+  .palette span { flex: 1; }
+  .portrait { flex: 1 1 300px; position: relative; max-width: 400px; }
+  .portrait-ph { aspect-ratio: 4 / 5; border-radius: 200px 200px 16px 16px; background: var(--mist); }
+  .hello {
+    position: absolute; left: -16px; bottom: 32px; background: var(--blush); border-radius: var(--radius-pill);
+    padding: 12px 20px; font-weight: 700; transform: rotate(-6deg);
+  }
+  .block { padding-block: 64px; }
+  .h2 { font-size: clamp(40px, 5vw, 64px); margin-bottom: 28px; }
+  .accent { color: var(--accent); }
+  .grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; }
+  .span-4 { grid-column: span 4; }
+  .span-2 { grid-column: span 2; }
+  @media (max-width: 900px) {
+    .span-4, .span-2 { grid-column: span 6; }
+  }
+  .services { background: var(--ink); color: var(--cream); }
+  .services-inner { padding-block: 64px; display: flex; flex-wrap: wrap; gap: 48px; }
+  .services-inner .h2 { flex: 1 1 280px; }
+  .services-grid { flex: 2 1 560px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px 40px; }
+  .services-grid h3 { margin: 0 0 8px; font-size: 22px; }
+  .services-grid p { margin: 0; color: var(--muted-on-dark); }
+  .objects p { font-size: 20px; max-width: 480px; }
+</style>

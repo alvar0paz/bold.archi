@@ -1,0 +1,28 @@
+---
+const links = [
+  { href: '/#proyectos', label: 'Proyectos' },
+  { href: '/#servicios', label: 'Servicios' },
+  { href: '/#objetos', label: 'Bold objects' },
+  { href: '/#sobre-mi', label: 'Sobre mí' },
+];
+---
+<header class="wrap header">
+  <a href="/" class="logo display" aria-label="Bold Architects, inicio">bold<span aria-hidden="true">●</span></a>
+  <nav aria-label="Principal">
+    <ul>
+      {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+    </ul>
+  </nav>
+  <a href="#contacto" class="pill pill--solid">Agenda una asesoría</a>
+</header>
+
+<style>
+  .header {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 16px; padding-block: 22px;
+  }
+  .logo { font-size: 30px; text-decoration: none; }
+  .logo span { color: var(--accent); }
+  ul { display: flex; flex-wrap: wrap; gap: 28px; list-style: none; margin: 0; padding: 0; font-weight: 500; }
+  ul a { text-decoration: none; }
+</style>

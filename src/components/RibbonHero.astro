@@ -1,0 +1,54 @@
+---
+/**
+ * Kinetic "BOLD" ribbon (nod to Kiel Mutschelknaus' type tools), used ONLY in the hero.
+ * Pure CSS wave; a tiny script lets the pointer bend the ribbon. Respects reduced motion.
+ */
+interface Props {
+  word?: string;
+  rows?: number;
+}
+const { word = 'BOLD', rows = 7 } = Astro.props;
+const line = Array(8).fill(word).join(' ');
+const items = Array.from({ length: rows }, (_, i) => ({
+  delay: `${(-i * 0.28).toFixed(2)}s`,
+  tone: i === Math.floor(rows / 2) ? 'accent' : i % 2 ? 'ink' : 'soft',
+}));
+---
+<div class="ribbon" aria-hidden="true" data-ribbon>
+  {items.map((r) => (
+    <div class={`row ${r.tone}`} style={`--delay:${r.delay}`}>{line}</div>
+  ))}
+</div>
+
+<script>
+  const el = document.querySelector<HTMLElement>('[data-ribbon]');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (el && !reduce) {
+    el.addEventListener('pointermove', (e) => {
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      el.style.setProperty('--bend', `${x * 14}deg`);
+    });
+    el.addEventListener('pointerleave', () => el.style.setProperty('--bend', '0deg'));
+  }
+</script>
+
+<style>
+  .ribbon {
+    --bend: 0deg;
+    overflow: hidden; display: flex; flex-direction: column; align-items: center;
+    padding-block: 24px; transform: skewX(var(--bend)); transition: transform 0.6s ease-out;
+  }
+  .row {
+    font-family: var(--font-ribbon); font-weight: 900; white-space: nowrap;
+    font-size: clamp(44px, 6.2vw, 92px); line-height: 0.78; letter-spacing: -0.04em;
+    animation: wave 4.2s ease-in-out infinite; animation-delay: var(--delay);
+  }
+  .ink { color: var(--ink); }
+  .soft { color: var(--mist); }
+  .accent { color: var(--accent); }
+  @keyframes wave {
+    0%, 100% { transform: translateX(-6%) scaleY(1); }
+    50% { transform: translateX(6%) scaleY(1.35); }
+  }
+</style>

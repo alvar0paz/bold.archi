@@ -1,0 +1,22 @@
+/* Design tokens: direction C "Material" (her own palette) */
+:root {
+  --cream: #f2ede4;
+  --ink: #2a2522;
+  --sage: #7d9381;
+  --oxblood: #6b1e1a;
+  --wood: #c68a4e;
+  --blush: #e2b7a6;
+  --mist: #d9ded2;
+  --muted-on-dark: #cfc8bd;
+
+  --accent: var(--oxblood);
+
+  --font-display: 'Bagel Fat One', system-ui, sans-serif;
+  --font-body: 'DM Sans Variable', system-ui, sans-serif;
+  --font-ribbon: 'Unbounded Variable', system-ui, sans-serif;
+
+  --radius-card: 24px;
+  --radius-pill: 999px;
+  --gutter: clamp(20px, 3vw, 40px);
+  --max: 1440px;
+}
