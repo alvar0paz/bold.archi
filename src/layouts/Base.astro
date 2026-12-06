@@ -11,7 +11,7 @@ interface Props {
 }
 const { lang, alt, title = ui[lang].siteTitle, description = ui[lang].siteDesc } = Astro.props;
 const other = lang === 'es' ? 'en' : 'es';
-const site = Astro.site ?? new URL('https://boldarchitects.ec');
+const site = Astro.site ?? new URL('https://bold.tnkoo.com');
 ---
 <!doctype html>
 <html lang={lang}>

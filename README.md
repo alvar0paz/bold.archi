@@ -63,9 +63,18 @@ so it is not stored in the repo. Without it, the WhatsApp buttons point to the f
 Replace the data with her DWG/DXF exports, then run `python3 tools/drawings/export.py` (needs `pip install shapely`).
 Colours in the fragments are CSS variables, so a palette change only touches `tokens.css`.
 
+## Hosting
+
+GitHub Pages, deployed by `.github/workflows/deploy.yml` on every push to `main`, at **https://bold.tnkoo.com**.
+
+- DNS: a `CNAME` record for `bold` on tnkoo.com pointing to `alvar0paz.github.io`.
+- Repo settings → Pages: source "GitHub Actions", custom domain `bold.tnkoo.com`, then "Enforce HTTPS".
+- WhatsApp: add a repository variable `PUBLIC_WHATSAPP` (Settings → Secrets and variables → Actions → Variables).
+- GitHub Pages needs a public repo on the free plan. If the repo goes private, move hosting to Cloudflare Pages or Netlify.
+
 ## TODO
 
 - Project photos and the portrait.
 - WhatsApp number, other social accounts, the studio video.
 - Confirm with Elisa: room names, photo viewpoints, which pieces she made.
-- Domain in `astro.config.mjs` and hosting.
+- Her own domain, if she wants one (change `site` in `astro.config.mjs` and `public/CNAME`).
