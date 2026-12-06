@@ -1,28 +1,103 @@
 ---
-const links = [
-  { href: '/#proyectos', label: 'Proyectos' },
-  { href: '/#servicios', label: 'Servicios' },
-  { href: '/#objetos', label: 'Bold objects' },
-  { href: '/#sobre-mi', label: 'Sobre mí' },
-];
+import { ui, type Lang } from '../i18n/ui';
+import { instagram, whatsapp, paths } from '../lib/site';
+import IgIcon from './IgIcon.astro';
+
+interface Props {
+  lang: Lang;
+  alt: string;
+}
+const { lang, alt } = Astro.props;
+const t = ui[lang];
+const home = paths[lang].home;
 ---
-<header class="wrap header">
-  <a href="/" class="logo display" aria-label="Bold Architects, inicio">bold<span aria-hidden="true">●</span></a>
-  <nav aria-label="Principal">
-    <ul>
-      {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
-    </ul>
+<header class="header">
+  <a href={home} class="logo disp">BOLD ARCHITECTS</a>
+  <nav aria-label={t.menu} class="nav up">
+    <a href={`${home}#trabajo`}>{t.nav1}</a>
+    <a href={`${home}#estudio`}>{t.nav2}</a>
+    <a href={`${home}#inmobiliaria`}>{t.nav3}</a>
+    <a href={`${home}#contacto`}>{t.nav4}</a>
   </nav>
-  <a href="#contacto" class="pill pill--solid">Agenda una asesoría</a>
+  <div class="tools">
+    <div class="lang up">
+      <a href={lang === 'es' ? undefined : alt} aria-current={lang === 'es' ? 'true' : undefined} lang="es" hreflang="es">ES</a>
+      <span aria-hidden="true">/</span>
+      <a href={lang === 'en' ? undefined : alt} aria-current={lang === 'en' ? 'true' : undefined} lang="en" hreflang="en">EN</a>
+    </div>
+    <a href={instagram} target="_blank" rel="noopener" aria-label={t.igLabel} class="ig"><IgIcon /></a>
+    <a href={whatsapp()} class="btn-lime">WhatsApp</a>
+  </div>
 </header>
 
 <style>
+  /* Sits over the hero; the hero keeps --header-h of room for it */
   .header {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-    gap: 16px; padding-block: 22px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 5;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px 32px;
+    padding: 24px var(--pad);
   }
-  .logo { font-size: 30px; text-decoration: none; }
-  .logo span { color: var(--accent); }
-  ul { display: flex; flex-wrap: wrap; gap: 28px; list-style: none; margin: 0; padding: 0; font-weight: 500; }
-  ul a { text-decoration: none; }
+  .logo {
+    text-decoration: none;
+    font-size: 18px;
+    letter-spacing: -0.01em;
+  }
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 32px;
+  }
+  .nav a {
+    text-decoration: none;
+  }
+  .tools {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .lang {
+    display: flex;
+    gap: 6px;
+  }
+  .lang a {
+    text-decoration: none;
+    opacity: 0.6;
+  }
+  .lang a[aria-current] {
+    opacity: 1;
+    font-weight: 700;
+  }
+  .lang span {
+    opacity: 0.4;
+  }
+  .ig {
+    display: flex;
+  }
+  @media (max-width: 900px) {
+    .nav {
+      order: 3;
+      width: 100%;
+      gap: 10px 20px;
+      font-size: 12px;
+    }
+  }
+  @media (max-width: 480px) {
+    .logo {
+      font-size: 15px;
+    }
+    .tools {
+      gap: 14px;
+    }
+    .tools .btn-lime {
+      padding: 10px 12px;
+    }
+  }
 </style>

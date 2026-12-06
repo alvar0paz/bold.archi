@@ -1,0 +1,26 @@
+---
+import type { Lang } from '../i18n/ui';
+import Base from '../layouts/Base.astro';
+import Header from './Header.astro';
+import Hero from './Hero.astro';
+import Work from './Work.astro';
+import Studio from './Studio.astro';
+import RealEstate from './RealEstate.astro';
+import Footer from './Footer.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const alt = lang === 'es' ? '/en/' : '/';
+---
+<Base lang={lang} alt={alt}>
+  <Header lang={lang} alt={alt} />
+  <main id="main">
+    <Hero lang={lang} />
+    <Work lang={lang} />
+    <Studio lang={lang} />
+    <RealEstate lang={lang} />
+  </main>
+  <Footer lang={lang} />
+</Base>

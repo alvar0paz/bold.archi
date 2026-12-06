@@ -1,29 +1,44 @@
 ---
 import '../styles/global.css';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
+import { ui, type Lang } from '../i18n/ui';
 
 interface Props {
+  lang: Lang;
   title?: string;
   description?: string;
+  // The same page in the other language
+  alt: string;
 }
-const {
-  title = 'Bold Architects · Arquitectura e interiorismo en Quito',
-  description = 'Arquitectura, interiorismo y mobiliario a medida en Quito, Ecuador. Diseño sin pretensiones.',
-} = Astro.props;
+const { lang, alt, title = ui[lang].siteTitle, description = ui[lang].siteDesc } = Astro.props;
+const other = lang === 'es' ? 'en' : 'es';
+const site = Astro.site ?? new URL('https://boldarchitects.ec');
 ---
 <!doctype html>
-<html lang="es">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="theme-color" content="#F0DCD3" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href={new URL(Astro.url.pathname, site)} />
+    <link rel="alternate" hreflang={lang} href={new URL(Astro.url.pathname, site)} />
+    <link rel="alternate" hreflang={other} href={new URL(alt, site)} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content={lang === 'es' ? 'es_EC' : 'en_US'} />
   </head>
   <body>
-    <Header />
-    <main><slot /></main>
-    <Footer />
+    <a class="skip" href="#main">{ui[lang].skip}</a>
+    <slot />
+    <script>
+      // Plans start paused; their walls rise once they scroll into view.
+      const io = new IntersectionObserver(
+        (entries) => entries.forEach((e) => e.isIntersecting && (e.target.classList.add('in'), io.unobserve(e.target))),
+        { rootMargin: '0px 0px -15% 0px' },
+      );
+      document.querySelectorAll('.plan').forEach((el) => io.observe(el));
+    </script>
   </body>
 </html>

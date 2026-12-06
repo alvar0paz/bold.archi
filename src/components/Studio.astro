@@ -1,0 +1,120 @@
+---
+import { Image } from 'astro:assets';
+import { ui, type Lang } from '../i18n/ui';
+import { portrait } from '../lib/drawings';
+import Letters from './Letters.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang];
+const alt =
+  lang === 'es'
+    ? 'María Elisa Robles con chaqueta a rayas, vista desde arriba sobre un piso de madera'
+    : 'María Elisa Robles in a striped jacket, seen from above on a wooden floor';
+---
+<section id="estudio" class="studio">
+  <div class="wrap inner">
+    <figure class="pic">
+      {portrait ? (
+        <Image src={portrait} alt={alt} widths={[460, 920]} sizes="(max-width: 900px) 100vw, 460px" />
+      ) : (
+        <div class="soon" role="img" aria-label={alt}><span>{t.photoSoon}</span></div>
+      )}
+      <!-- TODO: link the 45-second video once it exists -->
+      <a href="#estudio" class="play" aria-label={t.stPlay}>
+        <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"></path></svg>
+      </a>
+    </figure>
+    <div class="copy">
+      <span class="up label">{t.stL}</span>
+      <h2 class="disp ttl" aria-label="María Elisa Robles"><Letters word="María Elisa" start={0} step={3} /><br /><Letters word="Robles" start={10} step={4} /></h2>
+      <p class="ax bio">{t.stBody}</p>
+      <p class="label">{t.stCred}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .studio {
+    background: var(--sage);
+    color: var(--ink);
+  }
+  .inner {
+    display: grid;
+    grid-template-columns: 460px minmax(0, 1fr);
+    gap: 48px 92px;
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+  .pic {
+    position: relative;
+    margin: 0;
+    height: 572px;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 22% 100%, 22% 90%, 0 90%);
+  }
+  .pic :global(img),
+  .soon {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 30%;
+  }
+  .soon {
+    display: flex;
+    align-items: flex-end;
+    padding: 0 0 72px 20px;
+    text-transform: uppercase;
+    font-size: 11px;
+    font-weight: 700;
+    background: repeating-linear-gradient(-45deg, transparent 0 9px, rgba(26, 20, 18, 0.12) 9px 10px), #c5cfb8;
+  }
+  .play {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 104px;
+    height: 104px;
+    background: var(--lime);
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .copy {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding-top: 32px;
+    max-width: 760px;
+  }
+  .label {
+    color: #5b5249;
+  }
+  h2 {
+    font-size: clamp(56px, 6.7vw, 96px);
+    line-height: 0.86;
+  }
+  .bio {
+    font-family: var(--font-display);
+    font-stretch: 100%;
+    font-weight: 450;
+    font-size: 18px;
+    line-height: 1.55;
+    animation-range: entry 0% entry 55%;
+  }
+  @media (max-width: 1000px) {
+    .inner {
+      grid-template-columns: 1fr;
+    }
+    .pic {
+      height: auto;
+      aspect-ratio: 4 / 5;
+      max-width: 460px;
+    }
+    .copy {
+      padding-top: 0;
+    }
+  }
+</style>

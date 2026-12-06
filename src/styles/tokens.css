@@ -1,22 +1,45 @@
-/* Design tokens: direction C "Material" (her own palette) */
+/* Design tokens. Ground: "Rosa", pale plaster pink (chosen 2026-12-06).
+   Lime is a fill only, never text on the pink ground (contrast).
+   The drawing colours (--w-top, --floor ...) are used by src/generated/ fragments. */
 :root {
-  --cream: #f2ede4;
-  --ink: #2a2522;
-  --sage: #7d9381;
-  --oxblood: #6b1e1a;
-  --wood: #c68a4e;
-  --blush: #e2b7a6;
-  --mist: #d9ded2;
-  --muted-on-dark: #cfc8bd;
+  --ground: #f0dcd3;
+  --panel: #e6cdc2;
+  --ink: #1a1412;
+  --body: #45342e;
+  --muted: #6a4f47; /* 5.6:1 on ground, 4.9:1 on panel */
+  --line: rgba(26, 20, 18, 0.16);
+  --red: #b51f38;
+  --base: #9b1b30;
+  --lime: #d7ff3d;
+  --sage: #d3dbc8; /* studio section */
+  --pool: rgba(255, 248, 244, 0.75);
 
-  --accent: var(--oxblood);
+  /* BOLD layers */
+  --slab: var(--ground);
+  --slab-line: rgba(26, 20, 18, 0.4);
 
-  --font-display: 'Bagel Fat One', system-ui, sans-serif;
-  --font-body: 'DM Sans Variable', system-ui, sans-serif;
-  --font-ribbon: 'Unbounded Variable', system-ui, sans-serif;
+  /* Drawings */
+  --w-top: #1a1412;
+  --w-s: #b39087;
+  --w-w: #8f7068;
+  --floor: #e6cfc5;
+  --hair: rgba(26, 20, 18, 0.7);
+  --hair-soft: rgba(26, 20, 18, 0.4);
+  --cone: rgba(26, 20, 18, 0.09);
+  --m-top: #b51f38;
+  --m-s: #8c162b;
+  --m-w: #6b0f20;
 
-  --radius-card: 24px;
-  --radius-pill: 999px;
-  --gutter: clamp(20px, 3vw, 40px);
+  --font-display: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
+
+  --pad: clamp(20px, 3.4vw, 48px);
+  --header-h: 92px;
   --max: 1440px;
+  --ease: cubic-bezier(0.7, 0, 0.2, 1);
+}
+@media (max-width: 900px) {
+  :root {
+    --header-h: 124px;
+  }
 }

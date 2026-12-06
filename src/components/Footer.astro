@@ -1,28 +1,92 @@
 ---
-// TODO: replace placeholders with the studio's real contact details
-const contact = {
-  email: '[EMAIL]',
-  whatsapp: '[NÚMERO]',
-  instagram: 'boldarchitects.ec',
-};
+import { ui, type Lang } from '../i18n/ui';
+import { footerScene, sizes } from '../lib/drawings';
+import { instagram, instagramHandle, whatsapp } from '../lib/site';
+import IgIcon from './IgIcon.astro';
+import '../generated/footer.css';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang];
+const [W, H] = sizes.footer;
 ---
 <footer id="contacto" class="footer">
-  <div class="wrap inner">
-    <a href={`mailto:${contact.email}`} class="display big">Hablemos de tu espacio →</a>
-    <ul>
-      <li>{contact.email}</li>
-      <li>WhatsApp {contact.whatsapp}</li>
-      <li><a href={`https://www.instagram.com/${contact.instagram}/`}>@{contact.instagram}</a></li>
-      <li>Quito — Ecuador</li>
-    </ul>
+  <h2 class="sr-only">{t.ftH}</h2>
+  <!-- BOLD seen from above: concentric layers ripple out, the line runs around it -->
+  <div class="scene" style={`width:${W}px;height:${H}px`} aria-hidden="true" set:html={footerScene(lang)} />
+  <div class="items up">
+    <a href={whatsapp()} class="wa">{t.ftWa}</a>
+    <a href={instagram} target="_blank" rel="noopener" class="ig"><IgIcon />{instagramHandle} ↗</a>
+    <span>{t.ftCity}</span>
   </div>
 </footer>
 
 <style>
-  .footer { background: var(--accent); color: var(--cream); border-radius: 40px 40px 0 0; }
-  .inner { padding-block: 64px 40px; display: flex; flex-direction: column; gap: 32px; }
-  .big { font-size: clamp(48px, 9vw, 140px); text-decoration: none; }
-  .big:hover { color: var(--cream); opacity: 0.9; }
-  ul { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; list-style: none; margin: 0; padding: 0; }
-  a:hover { color: var(--cream); }
+  .footer {
+    position: relative;
+    background: var(--lime);
+    color: var(--ink);
+    padding: 72px var(--pad) 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 56px;
+    overflow: hidden;
+  }
+  .scene {
+    zoom: var(--zoom, 1);
+    flex: none;
+  }
+  .items {
+    align-self: stretch;
+    max-width: var(--max);
+    width: 100%;
+    margin-inline: auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    border-top: 1px solid rgba(26, 20, 18, 0.35);
+    padding-top: 24px;
+  }
+  .items a:hover {
+    color: var(--ink);
+  }
+  .wa {
+    text-decoration: none;
+    background: var(--ink);
+    color: var(--lime);
+    padding: 18px 26px;
+    font-weight: 700;
+  }
+  .wa:hover {
+    color: #fff !important;
+  }
+  .ig {
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  @media (max-width: 1080px) {
+    .scene {
+      --zoom: 0.7;
+    }
+  }
+  @media (max-width: 760px) {
+    .footer {
+      padding-top: 40px;
+      gap: 32px;
+    }
+    .scene {
+      --zoom: 0.36;
+    }
+    .items {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
 </style>

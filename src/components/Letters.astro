@@ -1,0 +1,17 @@
+---
+// One span per letter so each can rise on scroll. Words are kept whole (no break inside a word),
+// and the gap between words is a margin. Put aria-label on the parent heading.
+interface Props {
+  word: string;
+  start?: number;
+  step?: number;
+}
+const { word, start = 0, step = 5 } = Astro.props;
+let i = 0;
+const words = word.split(' ').map((w) => [...w].map((ch) => ({ ch, at: start + i++ * step })).concat((i++, [])));
+---
+{words.map((w, wi) => (
+  <span class="word" aria-hidden="true" style={wi < words.length - 1 ? 'margin-right:0.26em' : undefined}>
+    {w.map(({ ch, at }) => <span class="ch" style={`animation-range: entry ${at}% entry ${at + 50}%`}>{ch}</span>)}
+  </span>
+))}

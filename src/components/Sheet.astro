@@ -1,0 +1,260 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { ui, type Lang } from '../i18n/ui';
+import { plan, footprint } from '../lib/drawings';
+import { paths } from '../lib/site';
+import Photo from './Photo.astro';
+import Letters from './Letters.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  lang: Lang;
+  // On the homepage the sheet links to its project page
+  link?: boolean;
+}
+const { project, lang, link = true } = Astro.props;
+const d = project.data;
+const c = d[lang];
+const t = ui[lang];
+const layout = d.layout ?? 'plain';
+const drawing = d.plan ? plan(d.plan, lang) : undefined;
+const num = String(d.sheet).padStart(2, '0');
+
+// Notched crops, one per photo slot, so every sheet has the same family of cuts
+const clips: Record<string, string[]> = {
+  canalla: [
+    'polygon(0 0, 64% 0, 64% 7%, 100% 7%, 100% 100%, 0 100%)',
+    'polygon(0 0, 100% 0, 100% 100%, 30% 100%, 30% 88%, 12% 88%, 12% 100%, 0 100%)',
+  ],
+  ilalo: [
+    'polygon(0 0, 100% 0, 100% 100%, 34% 100%, 34% 91%, 14% 91%, 14% 100%, 0 100%)',
+    'polygon(0 0, 100% 0, 100% 86%, 76% 86%, 76% 100%, 0 100%)',
+  ],
+  tapia: ['polygon(0 0, 100% 0, 100% 70%, 74% 70%, 74% 100%, 0 100%)'],
+  plain: ['none', 'none'],
+};
+const rows = [
+  [t.kProg, c.program],
+  [t.kLoc, c.location],
+  [t.kYear, String(d.year)],
+  [t.kDim, c.dimensions],
+  [t.kScope, c.scope],
+].filter(([, v]) => v);
+---
+<section class:list={['sh', `sh-${layout}`]} aria-labelledby={`sh-${project.id}`}>
+  <div class="head">
+    <span class="ax up muted">{t.sheetWord} {num} · {c.kind} · {c.location ?? 'Quito'} · {d.year}</span>
+    <h2 id={`sh-${project.id}`} class:list={['disp', 'ttl', d.accent]} aria-label={d.title}><Letters word={d.name} /></h2>
+  </div>
+
+  {d.photos.map((p, i) => (
+    <Photo n={p.view} file={p.file} alt={p[lang]} soon={t.photoSoon} clip={clips[layout]?.[i] ?? 'none'} class={`p${i + 1}`} />
+  ))}
+
+  {drawing ? (
+    <div class="plan" set:html={drawing} />
+  ) : (
+    <div class="fp-only" set:html={footprint(d.footprint)} />
+  )}
+
+  {d.area && <div class="area disp"><span>{d.area}</span></div>}
+
+  {c.description && (
+    <div class="text">
+      <p class="ax desc">{c.description}</p>
+      <dl class="data">
+        {rows.map(([k, v], i) => (
+          <div class="ax" style={`animation-range: entry ${12 + i * 6}% entry ${67 + i * 6}%`}>
+            <dt class="up">{k}</dt>
+            <dd>{v}</dd>
+          </div>
+        ))}
+      </dl>
+      {link && <a class="open up" href={paths[lang].project(project.id)}>{t.open}</a>}
+    </div>
+  )}
+</section>
+
+<style>
+  .sh {
+    position: relative;
+    display: grid;
+    gap: 24px 32px;
+    padding: 28px var(--pad) 56px;
+    max-width: var(--max);
+    margin-inline: auto;
+    border-top: 1px solid var(--line);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'head' 'p1' 'text' 'plan' 'area' 'p2';
+  }
+  .head {
+    grid-area: head;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .ax.up {
+    animation-range: entry 0% entry 55%;
+  }
+  h2 {
+    font-size: clamp(64px, 8.4vw, 120px);
+    line-height: 0.86;
+  }
+  h2.red {
+    color: var(--red);
+  }
+  .sh :global(.p1) {
+    grid-area: p1;
+    aspect-ratio: 4 / 5;
+  }
+  .sh :global(.p2) {
+    grid-area: p2;
+    aspect-ratio: 3 / 2;
+  }
+  .plan,
+  .fp-only {
+    grid-area: plan;
+    justify-self: center;
+    zoom: var(--zoom, 1);
+  }
+  .fp-only {
+    zoom: 3;
+    color: var(--w-top);
+  }
+  .area {
+    grid-area: area;
+    font-size: clamp(64px, 8.4vw, 120px);
+    line-height: 0.8;
+  }
+  .area span {
+    box-shadow: inset 0 -0.32em 0 var(--lime);
+  }
+  .text {
+    grid-area: text;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    max-width: 520px;
+  }
+  .desc {
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--body);
+    animation-range: entry 0% entry 55%;
+  }
+  .data {
+    margin: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .data div {
+    display: grid;
+    grid-template-columns: 104px minmax(0, 1fr);
+    gap: 12px;
+    padding: 7px 0;
+    border-top: 1px solid var(--line);
+  }
+  .data dt {
+    color: var(--muted);
+    font-size: 11px;
+  }
+  .data dd {
+    margin: 0;
+    font-size: 12px;
+  }
+  .open {
+    color: var(--red);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  /* Hovering a photo lights up its viewpoint on the plan, and the other way round */
+  .sh:has(:global(.ph1):hover) :global(.v1.cone),
+  .sh:has(:global(.badge.v1):hover) :global(.v1.cone),
+  .sh:has(:global(.ph2):hover) :global(.v2.cone),
+  .sh:has(:global(.badge.v2):hover) :global(.v2.cone) {
+    fill: var(--lime) !important;
+    stroke: var(--ink);
+    stroke-width: 1px;
+  }
+  .sh:has(:global(.ph1):hover) :global(.v1.dot),
+  .sh:has(:global(.badge.v1):hover) :global(.v1.dot),
+  .sh:has(:global(.ph2):hover) :global(.v2.dot),
+  .sh:has(:global(.badge.v2):hover) :global(.v2.dot) {
+    fill: var(--ink) !important;
+  }
+  .sh:has(:global(.ph1):hover) :global(.badge.v1),
+  .sh:has(:global(.badge.v1):hover) :global(.badge.v1),
+  .sh:has(:global(.ph1):hover) :global(.pb1),
+  .sh:has(:global(.badge.v1):hover) :global(.pb1),
+  .sh:has(:global(.ph2):hover) :global(.badge.v2),
+  .sh:has(:global(.badge.v2):hover) :global(.badge.v2),
+  .sh:has(:global(.ph2):hover) :global(.pb2),
+  .sh:has(:global(.badge.v2):hover) :global(.pb2) {
+    background: var(--lime) !important;
+    color: var(--ink) !important;
+    border-color: var(--ink) !important;
+  }
+
+  /* Medium screens: photo and text side by side, plan below */
+  @media (min-width: 761px) {
+    .sh {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      grid-template-areas: 'head head' 'p1 text' 'p1 p2' 'plan plan' 'area area';
+      --zoom: 0.9;
+    }
+  }
+
+  /* Wide screens: the sheet compositions from the design */
+  @media (min-width: 1200px) {
+    .sh {
+      --zoom: 1;
+    }
+    .sh-canalla {
+      grid-template-columns: 440px minmax(0, 1fr) 282px;
+      grid-template-areas: 'head head head' 'p1 plan text' 'p1 plan p2';
+    }
+    .sh-canalla :global(.p1) {
+      aspect-ratio: auto;
+      height: 580px;
+    }
+    .sh-canalla :global(.p2) {
+      height: 180px;
+      align-self: end;
+    }
+    .sh-ilalo {
+      grid-template-columns: 280px minmax(0, 1fr) 392px;
+      grid-template-areas: 'head head head' 'text plan p1' 'p2 plan p1';
+    }
+    .sh-ilalo :global(.p1) {
+      aspect-ratio: auto;
+      height: 560px;
+    }
+    .sh-ilalo :global(.p2) {
+      height: 190px;
+      align-self: end;
+    }
+    .sh-tapia {
+      grid-template-columns: 560px minmax(0, 1fr) 242px;
+      grid-template-areas: 'head head head' 'p1 plan text' 'p1 area text';
+    }
+    .sh-tapia :global(.p1) {
+      aspect-ratio: auto;
+      height: 520px;
+    }
+    .sh-tapia .area {
+      align-self: end;
+      padding-left: 40px;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .sh {
+      --zoom: 0.62;
+    }
+  }
+  @media (max-width: 420px) {
+    .sh {
+      --zoom: 0.54;
+    }
+  }
+</style>

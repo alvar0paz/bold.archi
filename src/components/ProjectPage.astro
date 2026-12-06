@@ -1,0 +1,39 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { ui, type Lang } from '../i18n/ui';
+import { paths } from '../lib/site';
+import Base from '../layouts/Base.astro';
+import Header from './Header.astro';
+import Sheet from './Sheet.astro';
+import Footer from './Footer.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  lang: Lang;
+}
+const { project, lang } = Astro.props;
+const t = ui[lang];
+const other = lang === 'es' ? 'en' : 'es';
+const c = project.data[lang];
+---
+<Base lang={lang} alt={paths[other].project(project.id)} title={`${project.data.title} · Bold Architects`} description={c.description ?? t.siteDesc}>
+  <Header lang={lang} alt={paths[other].project(project.id)} />
+  <main id="main" class="page">
+    <a class="back wrap up" href={`${paths[lang].home}#trabajo`}>{t.back}</a>
+    <Sheet project={project} lang={lang} link={false} />
+  </main>
+  <Footer lang={lang} />
+</Base>
+
+<style>
+  .page {
+    padding-top: var(--header-h);
+  }
+  .back {
+    display: block;
+    padding-top: 24px;
+    padding-bottom: 24px;
+    text-decoration: none;
+    color: var(--muted);
+  }
+</style>
