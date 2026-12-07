@@ -3,7 +3,7 @@ title: Suite Marín
 name: Marín
 sheet: 4
 year: 2023
-featured: false
+featured: true
 footprint: marin
 accent: ink
 es:
@@ -27,7 +27,6 @@ photos:
   file: marin-bed.jpg
   es: Suite Marín, cama con cabecero tapizado y papel tapiz a medida
   en: Suite Marín, bed with upholstered headboard and custom wallpaper
-layout: tapia
+layout: ilalo
 plan: marin
-area: 30 m²
 ---

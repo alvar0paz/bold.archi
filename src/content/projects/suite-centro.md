@@ -3,7 +3,7 @@ title: Suite Centro
 name: Centro
 sheet: 5
 year: 2021
-featured: false
+featured: true
 footprint: centro
 accent: ink
 es:
@@ -27,6 +27,6 @@ photos:
   file: centro-kitchen.jpg
   es: Suite Centro, cocina con muebles verde agua junto a la refrigeradora
   en: Suite Centro, kitchen with pale green cabinets beside the fridge
-layout: tapia
+layout: canalla
 plan: centro
 ---

@@ -58,10 +58,13 @@ for p in (CANALLA, ILALO_G, TAPIA, MARIN, CENTRO):
     key = 'ilalo' if p['key'].startswith('ilalo') else p['key']
     write(f'footprints/{key}.svg', r.footprint(p, s=8, color='currentColor').replace('<svg ', '<svg class="fp" '))
 
+# Footer scene: a large one, and a small one for phones with lettering that stays readable
 html, css, W, H = ft.scene()
+mhtml, mcss, MW, MH = ft.scene(U=8, N=7, step=6, margin=16, cls='wlm', font=12)
 for lang in ('es', 'en'):
     other = 'en' if lang == 'es' else 'es'
-    fh = re.sub(r'<span class="wl l-' + other + r'"[^>]*>.*?</span>', '', html)
-    write(f'footer.{lang}.html', fh.replace(f'wl l-{lang}', 'wl'))
-write('footer.css', css)
-write('sizes.json', json.dumps({'footer': [W, H], 'plans': {'canalla': [600, 560], 'ilalo': [600, 640], 'tapia': [540, 420], 'centro': [380, 300], 'marin': [480, 340]}}))
+    for name, h, cls in (('footer', html, 'wl'), ('footer-m', mhtml, 'wlm')):
+        fh = re.sub(r'<span class="' + cls + ' l-' + other + r'"[^>]*>.*?</span>', '', h)
+        write(f'{name}.{lang}.html', fh.replace(f'{cls} l-{lang}', cls))
+write('footer.css', css + mcss.split('@keyframes wrap')[0])
+write('sizes.json', json.dumps({'footer': [W, H], 'footerM': [MW, MH], 'plans': {'canalla': [600, 560], 'ilalo': [600, 640], 'tapia': [540, 420], 'centro': [380, 300], 'marin': [480, 340]}}))

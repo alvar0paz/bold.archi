@@ -14,7 +14,8 @@ def ring_paths(geom):
             d+='M'+' L'.join(f'{f(x)} {f(y)}' for x,y in cs[:-1])+' Z '
     return d.strip()
 
-def scene(U=26, N=11, step=13, margin=34, phrase_en="LET’S BUILD SOMETHING BOLD ✦ ", phrase_es="CONSTRUYAMOS ALGO BOLD ✦ ", dur=60):
+def scene(U=26, N=11, step=13, margin=34, phrase_en="LET’S BUILD SOMETHING BOLD ✦ ", phrase_es="CONSTRUYAMOS ALGO BOLD ✦ ", dur=60, cls='wl', font=20):
+    """cls and font let a smaller copy (for phones) keep its lettering readable."""
     rects=[box((ox+x)*U,y*U,(ox+x+w)*U,(y+h)*U) for ox,ws in LETTERS for x,y,w,h in ws]
     u=unary_union(rects)
     R=N*step
@@ -32,12 +33,12 @@ def scene(U=26, N=11, step=13, margin=34, phrase_en="LET’S BUILD SOMETHING BOL
     path=f"M{f(x0)} {f(y0)} H{f(x1)} V{f(y1)} H{f(x0)} Z"
     spans=[]
     for lang,ph in (('en',phrase_en),('es',phrase_es)):
-        reps=max(1,round(P/16/len(ph)))
+        reps=max(1,round(P/(0.8*font)/len(ph)))
         txt=ph*reps; n=len(txt)
         for i,ch in enumerate(txt):
             if ch==' ': continue
-            spans.append(f'<span class="wl l-{lang}" style="animation-delay: {-(i/n)*dur:.2f}s">{ch}</span>')
-    css=f".wl{{position:absolute;left:{pad}px;top:{pad}px;offset-path:path('{path}');offset-rotate:auto;offset-anchor:50% 100%;font-family:'Archivo Variable','Archivo',sans-serif;font-weight:900;font-stretch:112%;font-size:20px;line-height:1;color:#1A1412;animation:wrap {dur}s linear infinite}}\n@keyframes wrap{{from{{offset-distance:0%}}to{{offset-distance:100%}}}}\n.ring{{opacity:.28;animation:ripple 4.8s ease-in-out infinite}}\n@keyframes ripple{{0%,30%,100%{{opacity:.28}}12%{{opacity:1;stroke:#B51F38;stroke-width:2px}}}}\n"
+            spans.append(f'<span class="{cls} l-{lang}" style="animation-delay: {-(i/n)*dur:.2f}s">{ch}</span>')
+    css=f".{cls}{{position:absolute;left:{pad}px;top:{pad}px;offset-path:path('{path}');offset-rotate:auto;offset-anchor:50% 100%;font-family:'Archivo Variable','Archivo',sans-serif;font-weight:900;font-stretch:112%;font-size:{font}px;line-height:1;color:#1A1412;animation:wrap {dur}s linear infinite}}\n@keyframes wrap{{from{{offset-distance:0%}}to{{offset-distance:100%}}}}\n.ring{{opacity:.28;animation:ripple 4.8s ease-in-out infinite}}\n@keyframes ripple{{0%,30%,100%{{opacity:.28}}12%{{opacity:1;stroke:#B51F38;stroke-width:2px}}}}\n"
     html=f'<div style="position: relative; width: {f(W)}px; height: {f(H)}px">'+'\n'.join(out)+'\n'+''.join(spans)+'</div>'
     return html, css, W, H
 if __name__=='__main__':
