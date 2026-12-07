@@ -9,8 +9,24 @@ accent: ink
 es:
   kind: Suite
   index: Suite
+  description: Redistribución integral de una suite. La cocina se concentra en un solo muro, frente a una mesa de comedor, y el baño ocupa el extremo opuesto al ingreso. Se renuevan las instalaciones eléctricas y sanitarias, y el mobiliario de cocina y de baño se diseña y fabrica a medida.
+  program: Suite
+  location: Quito
+  dimensions: 2.73 × 5.43 m
+  scope: Redistribución; instalaciones eléctricas y sanitarias; mobiliario de cocina y baño a medida
 en:
   kind: Suite
   index: Suite
-photos: []
+  description: Complete redistribution of a suite. The kitchen is gathered along a single wall, facing a dining table, and the bathroom sits at the end opposite the entrance. Electrical and plumbing installations are renewed, and the kitchen and bathroom furniture is custom designed and made.
+  program: Suite
+  location: Quito
+  dimensions: 2.73 × 5.43 m
+  scope: Redistribution; electrical and plumbing installations; custom kitchen and bathroom furniture
+photos:
+- view: 1
+  file: centro-kitchen.jpg
+  es: Suite Centro, cocina con muebles verde agua junto a la refrigeradora
+  en: Suite Centro, kitchen with pale green cabinets beside the fridge
+layout: tapia
+plan: centro
 ---

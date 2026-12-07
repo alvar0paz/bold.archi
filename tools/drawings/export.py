@@ -38,6 +38,8 @@ def plans(lang):
                        area_w=600, area_h=640, level_labels=LEVELS[lang], reg='ilalo_u')
                  .replace('white-space: nowrap; text-align: right', 'white-space: pre-line; text-align: right'),
         'tapia': r.iso([TAPIA], 'v', area_w=540, area_h=420),
+        'centro': r.iso([CENTRO], 'v', area_w=380, area_h=300),
+        'marin': r.iso([MARIN], 'v', area_w=480, area_h=340),
     }
     return {k: only(css_vars(v), lang) for k, v in out.items()}
 
@@ -62,4 +64,4 @@ for lang in ('es', 'en'):
     fh = re.sub(r'<span class="wl l-' + other + r'"[^>]*>.*?</span>', '', html)
     write(f'footer.{lang}.html', fh.replace(f'wl l-{lang}', 'wl'))
 write('footer.css', css)
-write('sizes.json', json.dumps({'footer': [W, H], 'plans': {'canalla': [600, 560], 'ilalo': [600, 640], 'tapia': [540, 420]}}))
+write('sizes.json', json.dumps({'footer': [W, H], 'plans': {'canalla': [600, 560], 'ilalo': [600, 640], 'tapia': [540, 420], 'centro': [380, 300], 'marin': [480, 340]}}))
