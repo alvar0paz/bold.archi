@@ -14,7 +14,7 @@ interface Props {
 const { n, file, alt, soon, clip, class: cls } = Astro.props;
 const src = photo(file);
 ---
-<figure class:list={['ph', `ph${n}`, cls]} style={`clip-path:${clip}`}>
+<figure class:list={['ph', n > 0 && `ph${n}`, cls]} style={`clip-path:${clip}`}>
   {src ? (
     <Image src={src} alt={alt} widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, 40vw" />
   ) : (
@@ -23,7 +23,7 @@ const src = photo(file);
       <span>{alt}</span>
     </div>
   )}
-  <span class={`badge pb pb${n}`} aria-hidden="true">{n}</span>
+  {n > 0 && <span class={`badge pb pb${n}`} aria-hidden="true">{n}</span>}
 </figure>
 
 <style>

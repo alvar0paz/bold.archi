@@ -27,6 +27,10 @@ photos:
   file: centro-kitchen.jpg
   es: Suite Centro, cocina con muebles verde agua junto a la refrigeradora
   en: Suite Centro, kitchen with pale green cabinets beside the fridge
+- view: 0
+  file: centro-bath.jpg
+  es: Suite Centro, baño con lavabo blanco y azulejos
+  en: Suite Centro, bathroom with white basin and tiles
 layout: canalla
 plan: centro
 ---

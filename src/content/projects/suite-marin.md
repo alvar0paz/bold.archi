@@ -27,6 +27,10 @@ photos:
   file: marin-bed.jpg
   es: Suite Marín, cama con cabecero tapizado y papel tapiz a medida
   en: Suite Marín, bed with upholstered headboard and custom wallpaper
+- view: 0
+  file: marin-desk.jpg
+  es: Suite Marín, escritorio plegable y mampara de madera
+  en: Suite Marín, folding desk and timber screen
 layout: ilalo
 plan: marin
 ---

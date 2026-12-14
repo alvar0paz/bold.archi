@@ -27,10 +27,10 @@ en:
 photos:
 - view: 1
   file: canalla-arch.jpg
-  es: Canalla Bar, barra junto a la ventana con taburetes a rayas bajo el arco rojo
-  en: Canalla Bar, window counter with striped stools under the red arch
+  es: Canalla Bar, sillas a rayas y lámparas de mesa en la zona de mesas
+  en: Canalla Bar, striped chairs and table lamps in the dining area
 - view: 2
   file: canalla-booths.jpg
-  es: Canalla Bar, cabinas con sillas de pata de gallo
-  en: Canalla Bar, booths with houndstooth chairs
+  es: Canalla Bar, mesa con sillas de pata de gallo bajo el arco rojo
+  en: Canalla Bar, table with houndstooth chairs under the red arch
 ---
