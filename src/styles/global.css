@@ -20,13 +20,10 @@ html {
 html:has(main.snap) {
   scroll-snap-type: y mandatory;
 }
-html.locked {
-  overflow: hidden;
-}
 .screen {
   position: relative;
   min-height: 100vh;
-  min-height: 100svh;
+  min-height: 100dvh;
   scroll-snap-align: start;
   scroll-snap-stop: always;
 }

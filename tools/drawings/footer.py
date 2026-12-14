@@ -38,7 +38,7 @@ def scene(U=26, N=11, step=13, margin=34, phrase_en="LET’S BUILD SOMETHING BOL
         for i,ch in enumerate(txt):
             if ch==' ': continue
             spans.append(f'<span class="{cls} l-{lang}" style="animation-delay: {-(i/n)*dur:.2f}s">{ch}</span>')
-    css=f".{cls}{{position:absolute;left:{pad}px;top:{pad}px;offset-path:path('{path}');offset-rotate:auto;offset-anchor:50% 100%;font-family:'Archivo Variable','Archivo',sans-serif;font-weight:900;font-stretch:112%;font-size:{font}px;line-height:1;color:#1A1412;animation:wrap {dur}s linear infinite}}\n@keyframes wrap{{from{{offset-distance:0%}}to{{offset-distance:100%}}}}\n.ring{{opacity:.28;animation:ripple 4.8s ease-in-out infinite}}\n@keyframes ripple{{0%,30%,100%{{opacity:.28}}12%{{opacity:1;stroke:#B51F38;stroke-width:2px}}}}\n"
+    css=f".{cls}{{position:absolute;left:{pad}px;top:{pad}px;offset-path:path('{path}');offset-rotate:auto;offset-anchor:50% 100%;font-family:'Archivo Variable','Archivo',sans-serif;font-weight:900;font-stretch:112%;font-size:{font}px;line-height:1;color:#1A1412;animation:wrap {dur}s linear infinite}}\n@keyframes wrap{{from{{offset-distance:0%}}to{{offset-distance:100%}}}}\n.ring{{opacity:.28;animation:ripple 4.8s ease-in-out infinite}}\n@keyframes ripple{{0%,30%,100%{{opacity:.28}}12%{{opacity:1;stroke:#C8141C;stroke-width:2px}}}}\n"
     html=f'<div style="position: relative; width: {f(W)}px; height: {f(H)}px">'+'\n'.join(out)+'\n'+''.join(spans)+'</div>'
     return html, css, W, H
 if __name__=='__main__':

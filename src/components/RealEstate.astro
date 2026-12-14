@@ -62,7 +62,7 @@ const floors = Array.from({ length: 14 }, (_, i) => ({
     align-items: center;
     justify-content: center;
     min-height: 0;
-    height: min(300px, 34svh);
+    height: min(300px, 34dvh);
     --slab: var(--red);
     --slab-line: rgba(255, 255, 255, 0.7);
     zoom: 1.5;
@@ -119,11 +119,29 @@ const floors = Array.from({ length: 14 }, (_, i) => ({
       gap: 8px;
     }
     .art {
-      height: 28svh;
+      height: 28dvh;
       zoom: 1;
     }
     .copy {
       gap: 14px;
+    }
+  }
+  @media (max-width: 900px) and (max-height: 720px) {
+    .art {
+      height: 20dvh;
+    }
+    .copy {
+      gap: 10px;
+    }
+    h2 {
+      font-size: 28px;
+    }
+    p {
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .cta {
+      padding: 12px 16px;
     }
   }
 </style>

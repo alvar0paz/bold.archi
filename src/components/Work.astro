@@ -12,7 +12,7 @@ interface Props {
 const { lang } = Astro.props;
 const t = ui[lang];
 const projects = (await getCollection('projects')).sort((a, b) => a.data.sheet - b.data.sheet);
-const tones = ['blue', 'red', 'yellow', 'lime', 'ink'];
+const tones = ['blue', 'red', 'orange', 'lime', 'ink'];
 ---
 <section id="trabajo" class="screen work">
   <div class="wrap inner">
@@ -60,6 +60,7 @@ const tones = ['blue', 'red', 'yellow', 'lime', 'ink'];
     const slides = [...dlg.querySelectorAll<HTMLElement>('.slide')];
     const count = dlg.querySelector<HTMLElement>('.count')!;
     let at = 0;
+    let y0 = 0;
     const show = (i: number) => {
       at = (i + slides.length) % slides.length;
       slides.forEach((s, k) => (s.hidden = k !== at));
@@ -70,6 +71,7 @@ const tones = ['blue', 'red', 'yellow', 'lime', 'ink'];
       a.addEventListener('click', (e) => {
         e.preventDefault();
         show(Number(a.dataset.open));
+        y0 = window.scrollY;
         dlg.showModal();
       }),
     );
@@ -88,9 +90,8 @@ const tones = ['blue', 'red', 'yellow', 'lime', 'ink'];
       const dx = e.changedTouches[0].clientX - x0;
       if (Math.abs(dx) > 70) show(at + (dx < 0 ? 1 : -1));
     });
-    // lock the page behind the viewer
-    dlg.addEventListener('close', () => document.documentElement.classList.remove('locked'));
-    dlg.addEventListener('toggle', () => dlg.open && document.documentElement.classList.add('locked'));
+    // back on the page exactly where the viewer was opened
+    dlg.addEventListener('close', () => window.scrollTo({ top: y0, behavior: 'instant' }));
   }
 </script>
 
@@ -150,7 +151,7 @@ const tones = ['blue', 'red', 'yellow', 'lime', 'ink'];
   }
   .thumb.blue { background: var(--blue); color: var(--white); }
   .thumb.red { background: var(--red); color: var(--white); }
-  .thumb.yellow { background: var(--yellow); }
+  .thumb.orange { background: var(--orange); }
   .thumb.lime { background: var(--lime); }
   .thumb.ink { background: var(--ink); color: var(--white); }
   .thumb.blue:hover, .thumb.red:hover, .thumb.ink:hover { color: var(--white); }
@@ -202,10 +203,12 @@ const tones = ['blue', 'red', 'yellow', 'lime', 'ink'];
 
   /* Viewer: the project opens over the page, one at a time */
   .viewer {
-    width: 100vw;
+    width: 100%;
     max-width: none;
-    height: 100svh;
+    height: 100dvh;
     max-height: none;
+    overscroll-behavior: contain;
+    overflow-x: hidden;
     margin: 0;
     padding: 0;
     border: 0;
@@ -235,7 +238,7 @@ const tones = ['blue', 'red', 'yellow', 'lime', 'ink'];
     font: inherit;
     font-weight: 700;
     text-transform: uppercase;
-    background: var(--yellow);
+    background: var(--orange);
     color: var(--ink);
     border: 0;
     padding: 10px 16px;

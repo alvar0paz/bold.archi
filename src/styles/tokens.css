@@ -1,24 +1,24 @@
-/* Design tokens. Primary palette: yellow, blue, red, white plus the lime green.
+/* Design tokens. Primary palette: orange, blue, red, off-white plus the lime green.
    Lime is a fill only, never text on white (contrast).
    The drawing colours (--w-top, --floor ...) are used by src/generated/ fragments. */
 :root {
   /* Palette (2026-12-14): primary colours at full volume, one per screen */
-  --yellow: #ffd600;
-  --blue: #1b3bff;
-  --red: #e3241b;
-  --white: #ffffff;
-  --lime: #d7ff3d;
-  --ink: #111111;
+  --orange: #ff6200;
+  --blue: #2347d9;
+  --red: #c8141c;
+  --white: #fbf5e9;
+  --lime: #cdf03a;
+  --ink: #17120f;
 
   --ground: var(--white);
-  --panel: #f1f1ee;
+  --panel: #f1ead9;
   --body: #2b2b2b;
   --muted: #595959;
   --line: rgba(17, 17, 17, 0.2);
   --base: var(--red);
 
   /* BOLD layers (hero) */
-  --slab: var(--yellow);
+  --slab: var(--orange);
   --slab-line: rgba(17, 17, 17, 0.45);
   --roof: var(--blue);
 
@@ -30,9 +30,9 @@
   --hair: rgba(17, 17, 17, 0.7);
   --hair-soft: rgba(17, 17, 17, 0.4);
   --cone: rgba(17, 17, 17, 0.09);
-  --m-top: #e3241b;
-  --m-s: #b01a13;
-  --m-w: #82110c;
+  --m-top: #c8141c;
+  --m-s: #9e0f15;
+  --m-w: #6f0a0f;
 
   --font-display: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
