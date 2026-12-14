@@ -2,23 +2,19 @@
 import type { CollectionEntry } from 'astro:content';
 import { ui, type Lang } from '../i18n/ui';
 import { plan, footprint } from '../lib/drawings';
-import { paths } from '../lib/site';
 import Photo from './Photo.astro';
 import Letters from './Letters.astro';
 
 interface Props {
   project: CollectionEntry<'projects'>;
   lang: Lang;
-  // On the homepage the sheet links to its project page
-  link?: boolean;
 }
-const { project, lang, link = true } = Astro.props;
+const { project, lang } = Astro.props;
 const d = project.data;
 const c = d[lang];
 const t = ui[lang];
 const layout = d.layout ?? 'plain';
 const drawing = d.plan ? plan(d.plan, lang) : undefined;
-const num = String(d.sheet).padStart(2, '0');
 
 // Notched crops, one per photo slot, so every sheet has the same family of cuts
 const clips: Record<string, string[]> = {
@@ -43,7 +39,7 @@ const rows = [
 ---
 <section class:list={['sh', `sh-${layout}`]} aria-labelledby={`sh-${project.id}`}>
   <div class="head">
-    <span class="ax up muted">{t.sheetWord} {num} · {c.kind} · {c.location ?? 'Quito'} · {d.year}</span>
+    <span class="ax up muted">{c.kind} · {c.location ?? 'Quito'} · {d.year}</span>
     <h2 id={`sh-${project.id}`} class:list={['disp', 'ttl', d.accent]} aria-label={d.title}><Letters word={d.name} /></h2>
   </div>
 
@@ -70,7 +66,6 @@ const rows = [
           </div>
         ))}
       </dl>
-      {link && <a class="open up" href={paths[lang].project(project.id)}>{t.open}</a>}
     </div>
   )}
 </section>
@@ -161,12 +156,6 @@ const rows = [
     margin: 0;
     font-size: 12px;
   }
-  .open {
-    color: var(--red);
-    font-weight: 700;
-    text-decoration: none;
-  }
-
   /* Hovering a photo lights up its viewpoint on the plan, and the other way round */
   .sh:has(:global(.ph1):hover) :global(.v1.cone),
   .sh:has(:global(.badge.v1):hover) :global(.v1.cone),

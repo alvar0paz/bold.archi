@@ -11,153 +11,228 @@ interface Props {
 const { lang } = Astro.props;
 const t = ui[lang];
 const projects = (await getCollection('projects')).sort((a, b) => a.data.sheet - b.data.sheet);
-const featured = projects.filter((p) => p.data.featured);
+const tones = ['blue', 'red', 'yellow', 'lime', 'ink'];
 ---
-<div id="trabajo" class="wrap bar up muted">
-  <span>{t.workL}</span><span>{t.workR}</span>
-</div>
-<div class="wrap legend up muted" role="list" aria-label={t.lg0}>
-  <span class="ink" role="listitem">{t.lg0}</span>
-  <span class="lg" role="listitem"><i class="k-wall"></i>{t.lg1}</span>
-  <span class="lg" role="listitem"><i class="k-new"></i>{t.lg2}</span>
-  <span class="lg" role="listitem"><i class="k-made"></i>{t.lg3}</span>
-  <span class="lg" role="listitem"><span class="badge k-badge">1</span>{t.lg4}</span>
-  <span class="lg" role="listitem"><i class="k-entry"></i>{t.lg5}</span>
-</div>
-
-{featured.map((p) => <Sheet project={p} lang={lang} />)}
-
-<section class="wrap index" aria-label={t.ixL}>
-  <div class="bar up muted">
-    <span>{t.ixL}</span><span>{t.ixR}</span>
+<section id="trabajo" class="screen work">
+  <div class="wrap inner">
+    <div class="intro">
+      <h2 class="disp ttl">{t.workT}</h2>
+      <p>{t.workBody}</p>
+    </div>
+    <ul class="thumbs">
+      {projects.map((p, i) => (
+        <li>
+          <a class={`thumb ${tones[i % tones.length]}`} href={paths[lang].project(p.id)} data-open={i}>
+            <span class="fp" set:html={footprint(p.data.footprint)} />
+            <span class="disp name">{p.data.title}</span>
+            <span class="year">{p.data.year}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
   </div>
-  {projects.map((p) => (
-    <a class="row" href={paths[lang].project(p.id)}>
-      <span class="muted">{String(p.data.sheet).padStart(2, '0')}</span>
-      <span class="fp" set:html={footprint(p.data.footprint)} />
-      <span class="disp name">{p.data.title}</span>
-      <span class="kind">{p.data[lang].index}</span>
-      <span class="year">{p.data.year}</span>
-    </a>
-  ))}
+
+  <dialog class="viewer" aria-label={t.workT} data-prev={t.prev} data-next={t.next}>
+    <div class="vbar">
+      <span class="count up" aria-live="polite"></span>
+      <div class="vbtns up">
+        <button type="button" data-step="-1" aria-label={t.prev}>←</button>
+        <button type="button" data-step="1" aria-label={t.next}>→</button>
+        <button type="button" data-close aria-label={t.close}>{t.close} ✕</button>
+      </div>
+    </div>
+    {projects.map((p) => (
+      <div class="slide" hidden>
+        <Sheet project={p} lang={lang} />
+      </div>
+    ))}
+  </dialog>
 </section>
 
+<script>
+  const dlg = document.querySelector<HTMLDialogElement>('dialog.viewer');
+  if (dlg) {
+    const slides = [...dlg.querySelectorAll<HTMLElement>('.slide')];
+    const count = dlg.querySelector<HTMLElement>('.count')!;
+    let at = 0;
+    const show = (i: number) => {
+      at = (i + slides.length) % slides.length;
+      slides.forEach((s, k) => (s.hidden = k !== at));
+      count.textContent = `${String(at + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+      dlg.scrollTop = 0;
+    };
+    document.querySelectorAll<HTMLAnchorElement>('[data-open]').forEach((a) =>
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        show(Number(a.dataset.open));
+        dlg.showModal();
+      }),
+    );
+    dlg.querySelectorAll<HTMLElement>('[data-step]').forEach((b) =>
+      b.addEventListener('click', () => show(at + Number(b.dataset.step))),
+    );
+    dlg.querySelector('[data-close]')!.addEventListener('click', () => dlg.close());
+    dlg.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') show(at + 1);
+      if (e.key === 'ArrowLeft') show(at - 1);
+    });
+    // swipe on touch screens
+    let x0 = 0;
+    dlg.addEventListener('touchstart', (e) => (x0 = e.touches[0].clientX), { passive: true });
+    dlg.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 70) show(at + (dx < 0 ? 1 : -1));
+    });
+    // lock the page behind the viewer
+    dlg.addEventListener('close', () => document.documentElement.classList.remove('locked'));
+    dlg.addEventListener('toggle', () => dlg.open && document.documentElement.classList.add('locked'));
+  }
+</script>
+
 <style>
-  .bar {
+  .work {
+    padding-top: var(--header-h);
+    background: var(--white);
     display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 16px;
-    padding-top: 64px;
-    padding-bottom: 20px;
   }
-  .legend {
+  .inner {
     display: flex;
-    flex-wrap: wrap;
-    gap: 12px 28px;
-    padding-bottom: 36px;
-    font-size: 11px;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(24px, 5vh, 56px);
+    padding-block: clamp(24px, 4vh, 48px);
   }
-  .ink {
-    color: var(--ink);
-  }
-  .lg {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .lg i {
-    display: inline-block;
-  }
-  .k-wall {
-    width: 22px;
-    height: 7px;
-    background: var(--w-top);
-  }
-  .k-new {
-    width: 22px;
-    height: 7px;
-    background: var(--lime);
-    box-shadow: inset 0 0 0 1px var(--ink);
-  }
-  .k-made {
-    width: 14px;
-    height: 14px;
-    background: var(--m-top);
-  }
-  .k-badge {
-    width: 20px;
-    height: 20px;
-    font-size: 10px;
-  }
-  .k-entry {
-    width: 0;
-    height: 0;
-    border-left: 7px solid transparent;
-    border-right: 7px solid transparent;
-    border-bottom: 11px solid var(--lime);
-  }
-  .index {
-    padding-top: 0;
-    padding-bottom: 96px;
-  }
-  .index .bar {
-    border-bottom: 1px solid var(--line);
-    padding-bottom: 16px;
-  }
-  .row {
+  .intro {
     display: grid;
-    grid-template-columns: 60px 120px minmax(0, 2fr) minmax(0, 2fr) 80px;
-    gap: 16px;
-    align-items: center;
-    padding: 14px 0;
-    border-bottom: 1px solid var(--line);
-    text-decoration: none;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
+    gap: 16px 48px;
+    align-items: end;
   }
-  .fp {
-    display: flex;
-    align-items: center;
-    height: 80px;
+  h2 {
+    font-size: clamp(48px, 8vw, 120px);
+    line-height: 0.86;
   }
-  .fp :global(svg) {
-    opacity: 0.8;
-    transition: color 0.25s, opacity 0.25s;
-  }
-  .row:hover .fp :global(svg) {
-    color: var(--red);
-    opacity: 1;
-  }
-  .name {
-    font-size: clamp(24px, 2.6vw, 36px);
-    line-height: 1;
-  }
-  .kind {
+  .intro p {
+    font-size: 15px;
+    line-height: 1.55;
     color: var(--body);
   }
-  .year {
-    text-align: right;
+  .thumbs {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
   }
-  @media (max-width: 760px) {
-    .row {
-      grid-template-columns: 70px minmax(0, 1fr) auto;
-      grid-template-areas: 'fp name year' 'fp kind kind';
-      gap: 4px 14px;
+  .thumb {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+    height: clamp(180px, 34vh, 340px);
+    padding: 16px;
+    text-decoration: none;
+    color: var(--ink);
+    transition: transform 0.25s var(--ease);
+  }
+  .thumb:hover,
+  .thumb:focus-visible {
+    color: var(--ink);
+    transform: translateY(-6px);
+  }
+  .thumb.blue { background: var(--blue); color: var(--white); }
+  .thumb.red { background: var(--red); color: var(--white); }
+  .thumb.yellow { background: var(--yellow); }
+  .thumb.lime { background: var(--lime); }
+  .thumb.ink { background: var(--ink); color: var(--white); }
+  .thumb.blue:hover, .thumb.red:hover, .thumb.ink:hover { color: var(--white); }
+  .fp {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    min-height: 0;
+  }
+  .fp :global(svg) {
+    max-width: 100%;
+    max-height: 100%;
+    height: auto !important;
+    width: 100% !important;
+  }
+  .name {
+    font-size: clamp(20px, 2vw, 28px);
+    line-height: 1;
+  }
+  .year {
+    font-size: 12px;
+  }
+
+  /* Viewer: the project opens over the page, one at a time */
+  .viewer {
+    width: 100vw;
+    max-width: none;
+    height: 100svh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: var(--white);
+    color: var(--ink);
+    overflow-y: auto;
+  }
+  .viewer::backdrop {
+    background: var(--ink);
+  }
+  .vbar {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px var(--pad);
+    background: var(--ink);
+    color: var(--white);
+  }
+  .vbtns {
+    display: flex;
+    gap: 8px;
+  }
+  .vbtns button {
+    font: inherit;
+    font-weight: 700;
+    text-transform: uppercase;
+    background: var(--yellow);
+    color: var(--ink);
+    border: 0;
+    padding: 10px 16px;
+    cursor: pointer;
+  }
+  .vbtns button:hover {
+    background: var(--lime);
+  }
+  .slide :global(.sh) {
+    border-top: 0;
+  }
+  @media (max-width: 1000px) {
+    .intro {
+      grid-template-columns: 1fr;
     }
-    .row > .muted {
-      display: none;
+    .thumbs {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
     }
-    .fp {
-      grid-area: fp;
-      height: 64px;
+    .thumbs li:nth-child(-n + 3) { grid-column: span 2; }
+    .thumbs li:nth-child(n + 4) { grid-column: span 3; }
+    .thumb {
+      height: clamp(130px, 22vh, 220px);
     }
+  }
+  @media (max-width: 560px) {
     .name {
-      grid-area: name;
+      font-size: 17px;
     }
-    .kind {
-      grid-area: kind;
-    }
-    .year {
-      grid-area: year;
+    .vbtns button {
+      padding: 10px 12px;
     }
   }
 </style>

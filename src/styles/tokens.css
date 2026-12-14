@@ -1,45 +1,49 @@
-/* Design tokens. Ground: "Rosa", pale plaster pink (chosen 2026-12-06).
-   Lime is a fill only, never text on the pink ground (contrast).
+/* Design tokens. Primary palette: yellow, blue, red, white plus the lime green.
+   Lime is a fill only, never text on white (contrast).
    The drawing colours (--w-top, --floor ...) are used by src/generated/ fragments. */
 :root {
-  --ground: #f0dcd3;
-  --panel: #e6cdc2;
-  --ink: #1a1412;
-  --body: #45342e;
-  --muted: #6a4f47; /* 5.6:1 on ground, 4.9:1 on panel */
-  --line: rgba(26, 20, 18, 0.16);
-  --red: #b51f38;
-  --base: #9b1b30;
+  /* Palette (2026-12-14): primary colours at full volume, one per screen */
+  --yellow: #ffd600;
+  --blue: #1b3bff;
+  --red: #e3241b;
+  --white: #ffffff;
   --lime: #d7ff3d;
-  --sage: #d3dbc8; /* studio section */
-  --pool: rgba(255, 248, 244, 0.75);
+  --ink: #111111;
 
-  /* BOLD layers */
-  --slab: var(--ground);
-  --slab-line: rgba(26, 20, 18, 0.4);
+  --ground: var(--white);
+  --panel: #f1f1ee;
+  --body: #2b2b2b;
+  --muted: #595959;
+  --line: rgba(17, 17, 17, 0.2);
+  --base: var(--red);
+
+  /* BOLD layers (hero) */
+  --slab: var(--yellow);
+  --slab-line: rgba(17, 17, 17, 0.45);
+  --roof: var(--blue);
 
   /* Drawings */
-  --w-top: #1a1412;
-  --w-s: #b39087;
-  --w-w: #8f7068;
-  --floor: #e6cfc5;
-  --hair: rgba(26, 20, 18, 0.7);
-  --hair-soft: rgba(26, 20, 18, 0.4);
-  --cone: rgba(26, 20, 18, 0.09);
-  --m-top: #b51f38;
-  --m-s: #8c162b;
-  --m-w: #6b0f20;
+  --w-top: #111111;
+  --w-s: #a3a3ad;
+  --w-w: #7d7d8a;
+  --floor: #e9e9e6;
+  --hair: rgba(17, 17, 17, 0.7);
+  --hair-soft: rgba(17, 17, 17, 0.4);
+  --cone: rgba(17, 17, 17, 0.09);
+  --m-top: #e3241b;
+  --m-s: #b01a13;
+  --m-w: #82110c;
 
   --font-display: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
 
   --pad: clamp(20px, 3.4vw, 48px);
-  --header-h: 92px;
+  --header-h: 64px;
   --max: 1440px;
   --ease: cubic-bezier(0.7, 0, 0.2, 1);
 }
 @media (max-width: 900px) {
   :root {
-    --header-h: 124px;
+    --header-h: 92px;
   }
 }

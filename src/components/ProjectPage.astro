@@ -20,7 +20,7 @@ const c = project.data[lang];
   <Header lang={lang} alt={paths[other].project(project.id)} />
   <main id="main" class="page">
     <a class="back wrap up" href={`${paths[lang].home}#trabajo`}>{t.back}</a>
-    <Sheet project={project} lang={lang} link={false} />
+    <Sheet project={project} lang={lang} />
   </main>
   <Footer lang={lang} />
 </Base>

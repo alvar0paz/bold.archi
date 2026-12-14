@@ -1,5 +1,5 @@
 .wl{position:absolute;left:197px;top:197px;offset-path:path('M-177 -177 H775 V359 H-177 Z');offset-rotate:auto;offset-anchor:50% 100%;font-family:'Archivo Variable','Archivo',sans-serif;font-weight:900;font-stretch:112%;font-size:20px;line-height:1;color:#1A1412;animation:wrap 60s linear infinite}
 @keyframes wrap{from{offset-distance:0%}to{offset-distance:100%}}
 .ring{opacity:.28;animation:ripple 4.8s ease-in-out infinite}
-@keyframes ripple{0%,30%,100%{opacity:.28}12%{opacity:1;stroke:#B51F38;stroke-width:2px}}
+@keyframes ripple{0%,30%,100%{opacity:.28}12%{opacity:1;stroke:#E3241B;stroke-width:2px}}
 .wlm{position:absolute;left:78px;top:78px;offset-path:path('M-58 -58 H242 V114 H-58 Z');offset-rotate:auto;offset-anchor:50% 100%;font-family:'Archivo Variable','Archivo',sans-serif;font-weight:900;font-stretch:112%;font-size:12px;line-height:1;color:#1A1412;animation:wrap 60s linear infinite}

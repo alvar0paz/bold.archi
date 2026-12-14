@@ -10,9 +10,25 @@
 
 html {
   background: var(--ground);
+  scroll-padding-top: 0;
   color: var(--ink);
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
+}
+
+/* Homepage: locked full screens that snap into place */
+html:has(main.snap) {
+  scroll-snap-type: y mandatory;
+}
+html.locked {
+  overflow: hidden;
+}
+.screen {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
 }
 
 body {

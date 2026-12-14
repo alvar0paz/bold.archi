@@ -31,19 +31,21 @@ const home = paths[lang].home;
 </header>
 
 <style>
-  /* Sits over the hero; the hero keeps --header-h of room for it */
+  /* Fixed over every screen; each screen keeps --header-h of room for it */
   .header {
-    position: absolute;
+    position: fixed;
+    background: var(--ink);
+    color: var(--white);
     top: 0;
     left: 0;
     right: 0;
-    z-index: 5;
+    z-index: 30;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 16px 32px;
-    padding: 24px var(--pad);
+    gap: 8px 32px;
+    padding: 14px var(--pad);
   }
   .logo {
     text-decoration: none;
@@ -57,6 +59,12 @@ const home = paths[lang].home;
   }
   .nav a {
     text-decoration: none;
+  }
+  .header a:hover {
+    color: var(--yellow);
+  }
+  .header .btn-lime:hover {
+    color: var(--ink);
   }
   .tools {
     display: flex;

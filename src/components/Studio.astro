@@ -14,7 +14,7 @@ const alt =
     ? 'María Elisa Robles con chaqueta a rayas, vista desde arriba sobre un piso de madera'
     : 'María Elisa Robles in a striped jacket, seen from above on a wooden floor';
 ---
-<section id="estudio" class="studio">
+<section id="estudio" class="screen studio">
   <div class="wrap inner">
     <figure class="pic">
       {portrait ? (
@@ -22,36 +22,33 @@ const alt =
       ) : (
         <div class="soon" role="img" aria-label={alt}><span>{t.photoSoon}</span></div>
       )}
-      <!-- TODO: link the 45-second video once it exists -->
-      <a href="#estudio" class="play" aria-label={t.stPlay}>
-        <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"></path></svg>
-      </a>
     </figure>
     <div class="copy">
-      <span class="up label">{t.stL}</span>
       <h2 class="disp ttl" aria-label="María Elisa Robles"><Letters word="María Elisa" start={0} step={3} /><br /><Letters word="Robles" start={10} step={4} /></h2>
       <p class="ax bio">{t.stBody}</p>
-      <p class="label">{t.stCred}</p>
     </div>
   </div>
 </section>
 
 <style>
   .studio {
-    background: var(--sage);
-    color: var(--ink);
+    display: flex;
+    align-items: center;
+    padding-top: var(--header-h);
+    background: var(--blue);
+    color: var(--white);
   }
   .inner {
     display: grid;
-    grid-template-columns: 460px minmax(0, 1fr);
-    gap: 48px 92px;
-    padding-top: 64px;
-    padding-bottom: 64px;
+    grid-template-columns: minmax(0, 460px) minmax(0, 1fr);
+    gap: 32px clamp(32px, 6vw, 92px);
+    align-items: center;
+    padding-block: clamp(20px, 4vh, 48px);
   }
   .pic {
     position: relative;
     margin: 0;
-    height: 572px;
+    height: min(572px, 72svh);
     clip-path: polygon(0 0, 100% 0, 100% 100%, 22% 100%, 22% 90%, 0 90%);
   }
   .pic :global(img),
@@ -64,57 +61,45 @@ const alt =
   .soon {
     display: flex;
     align-items: flex-end;
-    padding: 0 0 72px 20px;
+    padding: 0 0 12% 20px;
     text-transform: uppercase;
     font-size: 11px;
     font-weight: 700;
-    background: repeating-linear-gradient(-45deg, transparent 0 9px, rgba(26, 20, 18, 0.12) 9px 10px), #c5cfb8;
-  }
-  .play {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    width: 104px;
-    height: 104px;
-    background: var(--lime);
+    background: repeating-linear-gradient(-45deg, transparent 0 9px, rgba(17, 17, 17, 0.14) 9px 10px), var(--yellow);
     color: var(--ink);
-    display: flex;
-    align-items: center;
-    justify-content: center;
   }
   .copy {
     display: flex;
     flex-direction: column;
     gap: 22px;
-    padding-top: 32px;
     max-width: 760px;
   }
-  .label {
-    color: #5b5249;
-  }
   h2 {
-    font-size: clamp(56px, 6.7vw, 96px);
+    font-size: clamp(44px, 6.7vw, 96px);
     line-height: 0.86;
   }
   .bio {
     font-family: var(--font-display);
     font-stretch: 100%;
     font-weight: 450;
-    font-size: 18px;
+    font-size: clamp(15px, 1.5vw, 18px);
     line-height: 1.55;
     animation-range: entry 0% entry 55%;
   }
   @media (max-width: 1000px) {
     .inner {
       grid-template-columns: 1fr;
+      gap: 16px;
     }
     .pic {
-      height: auto;
-      aspect-ratio: 4 / 5;
+      height: 34svh;
       max-width: 460px;
     }
     .copy {
-      padding-top: 0;
+      gap: 14px;
+    }
+    h2 {
+      font-size: clamp(36px, 11vw, 60px);
     }
   }
 </style>

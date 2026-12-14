@@ -13,7 +13,7 @@ const t = ui[lang];
 const [W, H] = sizes.footer;
 const [MW, MH] = sizes.footerM;
 ---
-<footer id="contacto" class="footer">
+<footer id="contacto" class="screen footer">
   <h2 class="sr-only">{t.ftH}</h2>
   <!-- BOLD seen from above: concentric layers ripple out, the line runs around it -->
   <div class="scene big" style={`width:${W}px;height:${H}px`} aria-hidden="true" set:html={footerScene(lang)} />
@@ -30,16 +30,18 @@ const [MW, MH] = sizes.footerM;
     position: relative;
     background: var(--lime);
     color: var(--ink);
-    padding: 72px var(--pad) 40px;
+    padding: calc(var(--header-h) + 16px) var(--pad) 28px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 56px;
+    justify-content: space-between;
+    gap: 24px;
     overflow: hidden;
   }
   .scene {
     zoom: var(--zoom, 1);
     flex: none;
+    margin-block: auto;
   }
   .items {
     align-self: stretch;
@@ -81,11 +83,21 @@ const [MW, MH] = sizes.footerM;
       --zoom: 0.7;
     }
   }
+  @media (max-height: 820px) and (min-width: 761px) {
+    .big {
+      --zoom: 0.75;
+    }
+  }
+  @media (max-height: 680px) and (min-width: 761px) {
+    .big {
+      --zoom: 0.55;
+    }
+  }
   /* Phones get their own smaller scene, so the lettering stays at a readable 12px */
   @media (max-width: 760px) {
     .footer {
-      padding-top: 40px;
-      gap: 32px;
+      padding-top: calc(var(--header-h) + 8px);
+      gap: 16px;
     }
     .big {
       display: none;
