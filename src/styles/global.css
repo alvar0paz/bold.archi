@@ -10,20 +10,35 @@
 
 html {
   background: var(--ground);
-  scroll-padding-top: 0;
   color: var(--ink);
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
 }
 
-/* Homepage: locked full screens that snap into place */
-html:has(main.snap) {
+html:not(:has(main.snap)) {
+  scroll-behavior: smooth;
+}
+/* Homepage: locked full screens that snap into place. The page itself does not scroll;
+   <main> does. That keeps the phone's address bar still, so the screens never resize
+   mid-scroll (which made the snap jump). */
+html:has(main.snap),
+html:has(main.snap) body {
+  height: 100%;
+  overflow: hidden;
+}
+main.snap {
+  height: 100vh;
+  height: 100dvh;
+  overflow-y: auto;
   scroll-snap-type: y mandatory;
+  overscroll-behavior: contain;
+}
+main.snap:focus {
+  outline: none;
 }
 .screen {
   position: relative;
-  min-height: 100vh;
-  min-height: 100dvh;
+  min-height: 100%;
   scroll-snap-align: start;
   scroll-snap-stop: always;
 }

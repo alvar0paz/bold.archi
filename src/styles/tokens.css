@@ -1,38 +1,46 @@
-/* Design tokens. Primary palette: orange, blue, red, off-white plus the lime green.
-   Lime is a fill only, never text on white (contrast).
+/* Design tokens.
    The drawing colours (--w-top, --floor ...) are used by src/generated/ fragments. */
 :root {
-  /* Palette (2026-12-14): primary colours at full volume, one per screen */
-  --orange: #ff6200;
-  --blue: #2347d9;
-  --red: #c8141c;
-  --white: #fbf5e9;
-  --lime: #cdf03a;
-  --ink: #17120f;
+  /* Palette (2026-12-14, Alvaro's board): citrus, aperol, mulberry, midnight plum,
+     chartreuse, pale pink, charcoal. Small text only on screens that pass 4.5:1
+     (pale on plum 12:1, charcoal on citrus 10:1, on chartreuse 5.8:1, on pale pink 11.6:1).
+     Aperol carries large type only (charcoal on aperol is 3.6:1). */
+  --aperol: #db4d27;
+  --mulberry: #bb438d;
+  --plum: #4b0029;
+  --citrus: #dad74c;
+  --chartreuse: #baa049;
+  --pale: #f6dce9;
+  --ink: #2c252d;
 
-  --ground: var(--white);
-  --panel: #f1ead9;
-  --body: #2b2b2b;
-  --muted: #595959;
-  --line: rgba(17, 17, 17, 0.2);
-  --base: var(--red);
+  --white: var(--pale);
+  --ground: var(--pale);
+  --panel: #efc9dc;
+  --body: #2c252d;
+  --muted: #5a4a57;
+  --line: rgba(44, 37, 45, 0.22);
+  --red: var(--aperol);
+  --lime: var(--citrus);
+  --orange: var(--aperol);
+  --blue: var(--plum);
+  --base: var(--plum);
 
   /* BOLD layers (hero) */
-  --slab: var(--orange);
-  --slab-line: rgba(17, 17, 17, 0.45);
-  --roof: var(--blue);
+  --slab: var(--aperol);
+  --slab-line: rgba(44, 37, 45, 0.5);
+  --roof: var(--mulberry);
 
   /* Drawings */
-  --w-top: #111111;
-  --w-s: #a3a3ad;
-  --w-w: #7d7d8a;
-  --floor: #e9e9e6;
-  --hair: rgba(17, 17, 17, 0.7);
-  --hair-soft: rgba(17, 17, 17, 0.4);
-  --cone: rgba(17, 17, 17, 0.09);
-  --m-top: #c8141c;
-  --m-s: #9e0f15;
-  --m-w: #6f0a0f;
+  --w-top: #2c252d;
+  --w-s: #a89aa6;
+  --w-w: #7d6d7b;
+  --floor: #f1e6ec;
+  --hair: rgba(44, 37, 45, 0.7);
+  --hair-soft: rgba(44, 37, 45, 0.4);
+  --cone: rgba(44, 37, 45, 0.09);
+  --m-top: #db4d27;
+  --m-s: #a8381b;
+  --m-w: #7d2a14;
 
   --font-display: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;

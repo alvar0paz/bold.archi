@@ -21,7 +21,7 @@ const t = ui[lang];
     display: grid;
     grid-template-rows: minmax(0, 1fr) auto;
     padding-top: var(--header-h);
-    background: var(--orange);
+    background: var(--aperol);
     overflow: hidden;
   }
   .stage-wrap {
@@ -43,9 +43,14 @@ const t = ui[lang];
     line-height: 0.9;
     animation: inx 1.4s cubic-bezier(0.2, 0, 0, 1) 0.5s both;
   }
+  /* Charcoal on aperol is 3.6:1, so the description is set as large bold text */
   p {
-    font-size: 15px;
-    line-height: 1.55;
+    font-family: var(--font-display);
+    font-stretch: 100%;
+    font-weight: 700;
+    font-size: clamp(18.7px, 1.5vw, 21px);
+    line-height: 1.35;
+    letter-spacing: -0.01em;
     color: var(--ink);
   }
   @media (max-width: 900px) {
@@ -58,7 +63,7 @@ const t = ui[lang];
       font-size: clamp(34px, 11vw, 48px);
     }
     p {
-      font-size: 14px;
+      font-size: 18.7px;
     }
   }
 </style>

@@ -33,6 +33,8 @@ const site = Astro.site ?? new URL('https://bold.tnkoo.com');
     <a class="skip" href="#main">{ui[lang].skip}</a>
     <slot />
     <script>
+      // Let arrow keys and Page Up/Down scroll the homepage screens straight away.
+      document.querySelector<HTMLElement>('main.snap')?.focus({ preventScroll: true });
       // Plans start paused; their walls rise once they scroll into view.
       const io = new IntersectionObserver(
         (entries) => entries.forEach((e) => e.isIntersecting && (e.target.classList.add('in'), io.unobserve(e.target))),
